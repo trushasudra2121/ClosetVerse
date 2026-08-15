@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block title %}Payment Successful - ClosetVerse{% endblock %}
+
+{% block content %}
+<div class="container py-5" style="margin-top: 100px;">
+    <div class="text-center">
+        <i class="bi bi-check-circle display-1 text-success mb-4"></i>
+        <h2 class="mb-3">Payment Successful!</h2>
+
+        {% if payment_method == "cod" %}
+            <p class="text-muted">Your order has been placed with <strong>Cash on Delivery</strong>. Thank you!</p>
+        {% elif payment_method == "online" %}
+            <p class="text-muted">Your <strong>{{ card_type|title }} Card</strong> payment was successful. Thank you!</p>
+        {% else %}
+            <p class="text-muted">Your payment was successful. Thank you for shopping!</p>
+        {% endif %}
+
+        <a href="{% url 'store:product_list' %}" class="btn btn-primary mt-3">Continue Shopping</a>
+    </div>
+</div>
+{% endblock %}
